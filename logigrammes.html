@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logigrammes CM1 - Kermesse, Bibliothèque et Zoo</title>
+<style>
+  :root{
+    --bg:#fdf6f0; --card:#ffffff; --primary:#c05621; --primary-dark:#7b341e;
+    --accent:#38a169; --danger:#e53e3e; --border:#e2c9b5; --text:#2d3748;
+    --sep:#7b341e;
+  }
+  *{box-sizing:border-box;}
+  body{font-family:'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--text);margin:0;padding:20px;line-height:1.5;}
+  header{max-width:1200px;margin:0 auto 20px;text-align:center;}
+  h1{color:var(--primary-dark);margin-bottom:5px;font-size:1.8rem;}
+  .subtitle{color:#744210;font-size:1rem;font-style:italic;}
+  .container{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:20px;}
+  .card{background:var(--card);border-radius:12px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,0.08);}
+  .card h2{margin-top:0;color:var(--primary-dark);border-bottom:2px solid var(--primary);padding-bottom:8px;font-size:1.2rem;}
+  .indices ol{padding-left:20px;margin:0;columns:1;}
+  .indices li{margin-bottom:8px;padding:6px 10px;border-radius:6px;background:#fdfaf7;break-inside:avoid;}
+  .indices li.neg{background:#fff5f5;}
+  .indices li.pos{background:#f0fff4;}
+  @media(min-width:900px){.indices ol{columns:2;column-gap:24px;}}
+  table{border-collapse:collapse;width:100%;margin-top:10px;font-size:0.9rem;table-layout:fixed;}
+  th,td{border:1px solid var(--border);padding:6px 4px;text-align:center;user-select:none;word-wrap:break-word;}
+  th{background:var(--primary);color:white;font-weight:600;font-size:0.8rem;}
+  th.rowhead{background:var(--primary-dark);text-align:left;padding-left:10px;width:80px;font-size:0.85rem;}
+  th.grouphead{background:#9c4221;font-size:0.85rem;letter-spacing:0.5px;}
+  th.sep, td.sep{border-left:3px solid var(--sep);}
+  td.cell{cursor:pointer;height:38px;font-size:1.1rem;transition:background 0.15s;background:#fff;}
+  td.cell:hover{background:#fff4e6;}
+  td.cell.yes{background:#c6f6d5;color:var(--accent);font-weight:bold;}
+  td.cell.no{background:#fed7d7;color:var(--danger);}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:20px;}
+  button{font-family:inherit;font-size:1rem;padding:10px 20px;border:none;border-radius:8px;cursor:pointer;transition:transform 0.1s, background 0.2s;font-weight:600;}
+  button:active{transform:scale(0.97);}
+  .btn-check{background:var(--accent);color:white;}
+  .btn-check:hover{background:#2f855a;}
+  .btn-reset{background:#e2e8f0;color:var(--text);}
+  .btn-reset:hover{background:#cbd5e0;}
+  .btn-solution{background:var(--primary);color:white;}
+  .btn-solution:hover{background:var(--primary-dark);}
+  .btn-print{background:#805ad5;color:white;}
+  .btn-print:hover{background:#6b46c1;}
+  .message{margin-top:15px;padding:12px;border-radius:8px;text-align:center;font-weight:600;display:none;}
+  .message.show{display:block;}
+  .message.success{background:#c6f6d5;color:#22543d;}
+  .message.error{background:#fed7d7;color:#742a2a;}
+  .message.info{background:#bee3f8;color:#2a4365;}
+  .legend{display:flex;gap:20px;justify-content:center;margin-top:10px;font-size:0.9rem;color:#744210;flex-wrap:wrap;}
+  .legend span{display:inline-flex;align-items:center;gap:6px;}
+  .legend .box{display:inline-block;width:18px;height:18px;border:1px solid var(--border);border-radius:4px;}
+  .legend .box.yes{background:#c6f6d5;}
+  .legend .box.no{background:#fed7d7;}
+  .eleve-info{display:none;max-width:1200px;margin:0 auto 15px;padding:10px 15px;background:#fff;border:1px dashed var(--border);border-radius:8px;font-size:1rem;}
+  .eleve-info .ligne{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;}
+  @media print{
+    @page{size:A4 landscape;margin:10mm;}
+    body{background:#fff;padding:0;font-size:11px;}
+    .actions,.legend,#message,.no-print{display:none !important;}
+    .eleve-info{display:block !important;}
+    .card{box-shadow:none;border:1px solid #999;page-break-inside:avoid;padding:8px;margin-bottom:8px;}
+    .container{display:block;}
+    td.cell{cursor:default;height:28px;font-size:0.95rem;}
+    *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important;}
+    th{background:#c05621 !important;color:#fff !important;}
+    th.rowhead{background:#7b341e !important;}
+    th.grouphead{background:#9c4221 !important;}
+    td.cell.yes{background:#c6f6d5 !important;}
+    td.cell.no{background:#fed7d7 !important;}
+    .indices li.neg{background:#fff5f5 !important;}
+    .indices li.pos{background:#f0fff4 !important;}
+    h1{font-size:1.2rem;}
+    .card h2{font-size:1rem;}
+    th,td{padding:3px 2px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎪 Logigrammes CM1 — La kermesse, la bibliothèque et le zoo</h1>
+  <p class="subtitle">3 logigrammes — 5 élèves, 5 stands, 5 ballons • 5 élèves, 5 livres, 5 couleurs • 5 élèves, 5 animaux, 5 casquettes</p>
+</header>
+
+<div class="eleve-info">
+  <div class="ligne">
+    <span><strong>Nom :</strong> ______________________________</span>
+    <span><strong>Prénom :</strong> ______________________________</span>
+    <span><strong>Date :</strong> ____ / ____ / 20____</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ======================= LOGIGRAMME 1 : LA KERMESSE ======================= -->
+  <div class="card">
+    <h2>📖 Énoncé — La kermesse de l'école</h2>
+    <p>Cinq élèves de CM1 participent à la kermesse de l'école. Chacun a préféré un stand différent et tenait un ballon de couleur différente.</p>
+    <p><strong>Prénoms :</strong> Hugo, Jade, Nathan, Lina, Rayan<br>
+       <strong>Stands préférés :</strong> pêche aux canards, chamboule-tout, tir à l'arc, course en sac, maquillage<br>
+       <strong>Couleurs de ballon :</strong> orange, violet, vert, rose, bleu</p>
+  </div>
+
+  <div class="card indices">
+    <h2>🔍 Indices — La kermesse</h2>
+    <ol>
+      <li class="neg">Hugo n'aime pas la <strong>course en sac</strong> et son ballon n'est pas <strong>orange</strong>.</li>
+      <li class="pos">L'élève qui préfère le <strong>tir à l'arc</strong> avait un ballon <strong>violet</strong>.</li>
+      <li class="pos">Jade a préféré la <strong>pêche aux canards</strong>.</li>
+      <li class="pos">Nathan avait un ballon <strong>vert</strong>.</li>
+      <li class="pos">L'élève qui préfère le <strong>maquillage</strong> avait un ballon <strong>rose</strong>.</li>
+      <li class="neg">Lina n'aime ni la <strong>course en sac</strong> ni le <strong>chamboule-tout</strong>.</li>
+      <li class="neg">Rayan n'avait pas de ballon <strong>bleu</strong>.</li>
+      <li class="pos">L'élève au ballon <strong>orange</strong> a choisi le <strong>chamboule-tout</strong>.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>🧩 Tableau — Prénom × (Stand + Ballon)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th class="rowhead" rowspan="2">Prénom</th>
+          <th class="grouphead" colspan="5">Stand préféré</th>
+          <th class="grouphead sep" colspan="5">Couleur du ballon</th>
+        </tr>
+        <tr>
+          <th>Pêche</th>
+          <th>Chamboule</th>
+          <th>Tir à l'arc</th>
+          <th>Course</th>
+          <th>Maquillage</th>
+          <th class="sep">Orange</th>
+          <th>Violet</th>
+          <th>Vert</th>
+          <th>Rose</th>
+          <th>Bleu</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th class="rowhead">Hugo</th>
+          <td class="cell" data-row="Hugo" data-col="Pêche aux canards" data-tab="stand"></td>
+          <td class="cell" data-row="Hugo" data-col="Chamboule-tout" data-tab="stand"></td>
+          <td class="cell" data-row="Hugo" data-col="Tir à l'arc" data-tab="stand"></td>
+          <td class="cell" data-row="Hugo" data-col="Course en sac" data-tab="stand"></td>
+          <td class="cell" data-row="Hugo" data-col="Maquillage" data-tab="stand"></td>
+          <td class="cell sep" data-row="Hugo" data-col="Orange" data-tab="ballon"></td>
+          <td class="cell" data-row="Hugo" data-col="Violet" data-tab="ballon"></td>
+          <td class="cell" data-row="Hugo" data-col="Vert" data-tab="ballon"></td>
+          <td class="cell" data-row="Hugo" data-col="Rose" data-tab="ballon"></td>
+          <td class="cell" data-row="Hugo" data-col="Bleu" data-tab="ballon"></td>
+        </tr>
+        <tr><th class="rowhead">Jade</th>
+          <td class="cell" data-row="Jade" data-col="Pêche aux canards" data-tab="stand"></td>
+          <td class="cell" data-row="Jade" data-col="Chamboule-tout" data-tab="stand"></td>
+          <td class="cell" data-row="Jade" data-col="Tir à l'arc" data-tab="stand"></td>
+          <td class="cell" data-row="Jade" data-col="Course en sac" data-tab="stand"></td>
+          <td class="cell" data-row="Jade" data-col="Maquillage" data-tab="stand"></td>
+          <td class="cell sep" data-row="Jade" data-col="Orange" data-tab="ballon"></td>
+          <td class="cell" data-row="Jade" data-col="Violet" data-tab="ballon"></td>
+          <td class="cell" data-row="Jade" data-col="Vert" data-tab="ballon"></td>
+          <td class="cell" data-row="Jade" data-col="Rose" data-tab="ballon"></td>
+          <td class="cell" data-row="Jade" data-col="Bleu" data-tab="ballon"></td>
+        </tr>
+        <tr><th class="rowhead">Nathan</th>
+          <td class="cell" data-row="Nathan" data-col="Pêche aux canards" data-tab="stand"></td>
+          <td class="cell" data-row="Nathan" data-col="Chamboule-tout" data-tab="stand"></td>
+          <td class="cell" data-row="Nathan" data-col="Tir à l'arc" data-tab="stand"></td>
+          <td class="cell" data-row="Nathan" data-col="Course en sac" data-tab="stand"></td>
+          <td class="cell" data-row="Nathan" data-col="Maquillage" data-tab="stand"></td>
+          <td class="cell sep" data-row="Nathan" data-col="Orange" data-tab="ballon"></td>
+          <td class="cell" data-row="Nathan" data-col="Violet" data-tab="ballon"></td>
+          <td class="cell" data-row="Nathan" data-col="Vert" data-tab="ballon"></td>
+          <td class="cell" data-row="Nathan" data-col="Rose" data-tab="ballon"></td>
+          <td class="cell" data-row="Nathan" data-col="Bleu" data-tab="ballon"></td>
+        </tr>
+        <tr><th class="rowhead">Lina</th>
+          <td class="cell" data-row="Lina" data-col="Pêche aux canards" data-tab="stand"></td>
+          <td class="cell" data-row="Lina" data-col="Chamboule-tout" data-tab="stand"></td>
+          <td class="cell" data-row="Lina" data-col="Tir à l'arc" data-tab="stand"></td>
+          <td class="cell" data-row="Lina" data-col="Course en sac" data-tab="stand"></td>
+          <td class="cell" data-row="Lina" data-col="Maquillage" data-tab="stand"></td>
+          <td class="cell sep" data-row="Lina" data-col="Orange" data-tab="ballon"></td>
+          <td class="cell" data-row="Lina" data-col="Violet" data-tab="ballon"></td>
+          <td class="cell" data-row="Lina" data-col="Vert" data-tab="ballon"></td>
+          <td class="cell" data-row="Lina" data-col="Rose" data-tab="ballon"></td>
+          <td class="cell" data-row="Lina" data-col="Bleu" data-tab="ballon"></td>
+        </tr>
+        <tr><th class="rowhead">Rayan</th>
+          <td class="cell" data-row="Rayan" data-col="Pêche aux canards" data-tab="stand"></td>
+          <td class="cell" data-row="Rayan" data-col="Chamboule-tout" data-tab="stand"></td>
+          <td class="cell" data-row="Rayan" data-col="Tir à l'arc" data-tab="stand"></td>
+          <td class="cell" data-row="Rayan" data-col="Course en sac" data-tab="stand"></td>
+          <td class="cell" data-row="Rayan" data-col="Maquillage" data-tab="stand"></td>
+          <td class="cell sep" data-row="Rayan" data-col="Orange" data-tab="ballon"></td>
+          <td class="cell" data-row="Rayan" data-col="Violet" data-tab="ballon"></td>
+          <td class="cell" data-row="Rayan" data-col="Vert" data-tab="ballon"></td>
+          <td class="cell" data-row="Rayan" data-col="Rose" data-tab="ballon"></td>
+          <td class="cell" data-row="Rayan" data-col="Bleu" data-tab="ballon"></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="legend">
+      <span><span class="box"></span> vide</span>
+      <span><span class="box yes"></span> ✅ OUI (1 clic)</span>
+      <span><span class="box no"></span> ❌ NON (2 clics)</span>
+      <span>🔸 Trait épais = séparation Stands / Ballons</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="actions no-print">
+      <button class="btn-check" onclick="verifier('kermesse')">✅ Vérifier ma solution</button>
+      <button class="btn-solution" onclick="afficherSolution('kermesse')">💡 Voir la solution</button>
+      <button class="btn-reset" onclick="reinitialiser('kermesse')">🔄 Tout effacer</button>
+      <button class="btn-print" onclick="imprimerTravail()">🖨️ Imprimer mon travail</button>
+    </div>
+    <div id="message-kermesse" class="message"></div>
+  </div>
+
+  <!-- ======================= LOGIGRAMME 2 : LA BIBLIOTHÈQUE ======================= -->
+  <div class="card">
+    <h2>📖 Énoncé — La bibliothèque</h2>
+    <p>Cinq élèves de CM1 se rendent à la bibliothèque. Chacun a emprunté un livre différent et a choisi une couleur de marque-page différente.</p>
+    <p><strong>Prénoms :</strong> Emma, Lucas, Chloé, Tom, Inès<br>
+       <strong>Livres empruntés :</strong> roman d'aventure, bande dessinée, documentaire, conte, poésie<br>
+       <strong>Couleurs de marque-page :</strong> rouge, jaune, bleu, vert, noir</p>
+  </div>
+
+  <div class="card indices">
+    <h2>🔍 Indices — La bibliothèque</h2>
+    <ol>
+      <li class="neg">Emma n'a pas emprunté de <strong>bande dessinée</strong> et son marque-page n'est pas <strong>rouge</strong>.</li>
+      <li class="pos">L'élève qui a emprunté le <strong>documentaire</strong> avait un marque-page <strong>jaune</strong>.</li>
+      <li class="pos">Lucas a emprunté un <strong>roman d'aventure</strong>.</li>
+      <li class="pos">Chloé avait un marque-page <strong>bleu</strong>.</li>
+      <li class="pos">L'élève qui a emprunté le <strong>conte</strong> avait un marque-page <strong>vert</strong>.</li>
+      <li class="neg">Tom n'aime ni la <strong>poésie</strong> ni le <strong>documentaire</strong>.</li>
+      <li class="neg">Inès n'avait pas de marque-page <strong>noir</strong>.</li>
+      <li class="pos">L'élève au marque-page <strong>rouge</strong> a emprunté la <strong>bande dessinée</strong>.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>🧩 Tableau — Prénom × (Livre + Marque-page)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th class="rowhead" rowspan="2">Prénom</th>
+          <th class="grouphead" colspan="5">Livre emprunté</th>
+          <th class="grouphead sep" colspan="5">Couleur du marque-page</th>
+        </tr>
+        <tr>
+          <th>Roman</th>
+          <th>BD</th>
+          <th>Documentaire</th>
+          <th>Conte</th>
+          <th>Poésie</th>
+          <th class="sep">Rouge</th>
+          <th>Jaune</th>
+          <th>Bleu</th>
+          <th>Vert</th>
+          <th>Noir</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th class="rowhead">Emma</th>
+          <td class="cell" data-row="Emma" data-col="Roman d'aventure" data-tab="livre"></td>
+          <td class="cell" data-row="Emma" data-col="Bande dessinée" data-tab="livre"></td>
+          <td class="cell" data-row="Emma" data-col="Documentaire" data-tab="livre"></td>
+          <td class="cell" data-row="Emma" data-col="Conte" data-tab="livre"></td>
+          <td class="cell" data-row="Emma" data-col="Poésie" data-tab="livre"></td>
+          <td class="cell sep" data-row="Emma" data-col="Rouge" data-tab="marque-page"></td>
+          <td class="cell" data-row="Emma" data-col="Jaune" data-tab="marque-page"></td>
+          <td class="cell" data-row="Emma" data-col="Bleu" data-tab="marque-page"></td>
+          <td class="cell" data-row="Emma" data-col="Vert" data-tab="marque-page"></td>
+          <td class="cell" data-row="Emma" data-col="Noir" data-tab="marque-page"></td>
+        </tr>
+        <tr><th class="rowhead">Lucas</th>
+          <td class="cell" data-row="Lucas" data-col="Roman d'aventure" data-tab="livre"></td>
+          <td class="cell" data-row="Lucas" data-col="Bande dessinée" data-tab="livre"></td>
+          <td class="cell" data-row="Lucas" data-col="Documentaire" data-tab="livre"></td>
+          <td class="cell" data-row="Lucas" data-col="Conte" data-tab="livre"></td>
+          <td class="cell" data-row="Lucas" data-col="Poésie" data-tab="livre"></td>
+          <td class="cell sep" data-row="Lucas" data-col="Rouge" data-tab="marque-page"></td>
+          <td class="cell" data-row="Lucas" data-col="Jaune" data-tab="marque-page"></td>
+          <td class="cell" data-row="Lucas" data-col="Bleu" data-tab="marque-page"></td>
+          <td class="cell" data-row="Lucas" data-col="Vert" data-tab="marque-page"></td>
+          <td class="cell" data-row="Lucas" data-col="Noir" data-tab="marque-page"></td>
+        </tr>
+        <tr><th class="rowhead">Chloé</th>
+          <td class="cell" data-row="Chloé" data-col="Roman d'aventure" data-tab="livre"></td>
+          <td class="cell" data-row="Chloé" data-col="Bande dessinée" data-tab="livre"></td>
+          <td class="cell" data-row="Chloé" data-col="Documentaire" data-tab="livre"></td>
+          <td class="cell" data-row="Chloé" data-col="Conte" data-tab="livre"></td>
+          <td class="cell" data-row="Chloé" data-col="Poésie" data-tab="livre"></td>
+          <td class="cell sep" data-row="Chloé" data-col="Rouge" data-tab="marque-page"></td>
+          <td class="cell" data-row="Chloé" data-col="Jaune" data-tab="marque-page"></td>
+          <td class="cell" data-row="Chloé" data-col="Bleu" data-tab="marque-page"></td>
+          <td class="cell" data-row="Chloé" data-col="Vert" data-tab="marque-page"></td>
+          <td class="cell" data-row="Chloé" data-col="Noir" data-tab="marque-page"></td>
+        </tr>
+        <tr><th class="rowhead">Tom</th>
+          <td class="cell" data-row="Tom" data-col="Roman d'aventure" data-tab="livre"></td>
+          <td class="cell" data-row="Tom" data-col="Bande dessinée" data-tab="livre"></td>
+          <td class="cell" data-row="Tom" data-col="Documentaire" data-tab="livre"></td>
+          <td class="cell" data-row="Tom" data-col="Conte" data-tab="livre"></td>
+          <td class="cell" data-row="Tom" data-col="Poésie" data-tab="livre"></td>
+          <td class="cell sep" data-row="Tom" data-col="Rouge" data-tab="marque-page"></td>
+          <td class="cell" data-row="Tom" data-col="Jaune" data-tab="marque-page"></td>
+          <td class="cell" data-row="Tom" data-col="Bleu" data-tab="marque-page"></td>
+          <td class="cell" data-row="Tom" data-col="Vert" data-tab="marque-page"></td>
+          <td class="cell" data-row="Tom" data-col="Noir" data-tab="marque-page"></td>
+        </tr>
+        <tr><th class="rowhead">Inès</th>
+          <td class="cell" data-row="Inès" data-col="Roman d'aventure" data-tab="livre"></td>
+          <td class="cell" data-row="Inès" data-col="Bande dessinée" data-tab="livre"></td>
+          <td class="cell" data-row="Inès" data-col="Documentaire" data-tab="livre"></td>
+          <td class="cell" data-row="Inès" data-col="Conte" data-tab="livre"></td>
+          <td class="cell" data-row="Inès" data-col="Poésie" data-tab="livre"></td>
+          <td class="cell sep" data-row="Inès" data-col="Rouge" data-tab="marque-page"></td>
+          <td class="cell" data-row="Inès" data-col="Jaune" data-tab="marque-page"></td>
+          <td class="cell" data-row="Inès" data-col="Bleu" data-tab="marque-page"></td>
+          <td class="cell" data-row="Inès" data-col="Vert" data-tab="marque-page"></td>
+          <td class="cell" data-row="Inès" data-col="Noir" data-tab="marque-page"></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="legend">
+      <span><span class="box"></span> vide</span>
+      <span><span class="box yes"></span> ✅ OUI (1 clic)</span>
+      <span><span class="box no"></span> ❌ NON (2 clics)</span>
+      <span>🔸 Trait épais = séparation Livres / Marque-pages</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="actions no-print">
+      <button class="btn-check" onclick="verifier('bibliotheque')">✅ Vérifier ma solution</button>
+      <button class="btn-solution" onclick="afficherSolution('bibliotheque')">💡 Voir la solution</button>
+      <button class="btn-reset" onclick="reinitialiser('bibliotheque')">🔄 Tout effacer</button>
+      <button class="btn-print" onclick="imprimerTravail()">🖨️ Imprimer mon travail</button>
+    </div>
+    <div id="message-bibliotheque" class="message"></div>
+  </div>
+
+  <!-- ======================= LOGIGRAMME 3 : LA SORTIE AU ZOO ======================= -->
+  <div class="card">
+    <h2>📖 Énoncé — La sortie au zoo</h2>
+    <p>Cinq élèves de CM1 visitent le zoo. Chacun a préféré un animal différent et portait une casquette de couleur différente.</p>
+    <p><strong>Prénoms :</strong> Léo, Manon, Adam, Sarah, Yanis<br>
+       <strong>Animaux préférés :</strong> girafe, lion, pingouin, éléphant, singe<br>
+       <strong>Couleurs de casquette :</strong> rouge, jaune, bleu, vert, blanc</p>
+  </div>
+
+  <div class="card indices">
+    <h2>🔍 Indices — La sortie au zoo</h2>
+    <ol>
+      <li class="neg">Léo n'aime pas le <strong>lion</strong> et sa casquette n'est pas <strong>rouge</strong>.</li>
+      <li class="pos">L'élève qui préfère le <strong>pingouin</strong> avait une casquette <strong>jaune</strong>.</li>
+      <li class="pos">Manon a préféré la <strong>girafe</strong>.</li>
+      <li class="pos">Adam avait une casquette <strong>bleue</strong>.</li>
+      <li class="pos">L'élève qui préfère l'<strong>éléphant</strong> avait une casquette <strong>verte</strong>.</li>
+      <li class="neg">Sarah n'aime ni le <strong>singe</strong> ni le <strong>lion</strong>.</li>
+      <li class="neg">Yanis n'avait pas de casquette <strong>blanche</strong>.</li>
+      <li class="pos">L'élève à la casquette <strong>rouge</strong> a choisi le <strong>singe</strong>.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>🧩 Tableau — Prénom × (Animal + Casquette)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th class="rowhead" rowspan="2">Prénom</th>
+          <th class="grouphead" colspan="5">Animal préféré</th>
+          <th class="grouphead sep" colspan="5">Couleur de la casquette</th>
+        </tr>
+        <tr>
+          <th>Girafe</th>
+          <th>Lion</th>
+          <th>Pingouin</th>
+          <th>Éléphant</th>
+          <th>Singe</th>
+          <th class="sep">Rouge</th>
+          <th>Jaune</th>
+          <th>Bleu</th>
+          <th>Vert</th>
+          <th>Blanc</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th class="rowhead">Léo</th>
+          <td class="cell" data-row="Léo" data-col="Girafe" data-tab="animal"></td>
+          <td class="cell" data-row="Léo" data-col="Lion" data-tab="animal"></td>
+          <td class="cell" data-row="Léo" data-col="Pingouin" data-tab="animal"></td>
+          <td class="cell" data-row="Léo" data-col="Éléphant" data-tab="animal"></td>
+          <td class="cell" data-row="Léo" data-col="Singe" data-tab="animal"></td>
+          <td class="cell sep" data-row="Léo" data-col="Rouge" data-tab="casquette"></td>
+          <td class="cell" data-row="Léo" data-col="Jaune" data-tab="casquette"></td>
+          <td class="cell" data-row="Léo" data-col="Bleu" data-tab="casquette"></td>
+          <td class="cell" data-row="Léo" data-col="Vert" data-tab="casquette"></td>
+          <td class="cell" data-row="Léo" data-col="Blanc" data-tab="casquette"></td>
+        </tr>
+        <tr><th class="rowhead">Manon</th>
+          <td class="cell" data-row="Manon" data-col="Girafe" data-tab="animal"></td>
+          <td class="cell" data-row="Manon" data-col="Lion" data-tab="animal"></td>
+          <td class="cell" data-row="Manon" data-col="Pingouin" data-tab="animal"></td>
+          <td class="cell" data-row="Manon" data-col="Éléphant" data-tab="animal"></td>
+          <td class="cell" data-row="Manon" data-col="Singe" data-tab="animal"></td>
+          <td class="cell sep" data-row="Manon" data-col="Rouge" data-tab="casquette"></td>
+          <td class="cell" data-row="Manon" data-col="Jaune" data-tab="casquette"></td>
+          <td class="cell" data-row="Manon" data-col="Bleu" data-tab="casquette"></td>
+          <td class="cell" data-row="Manon" data-col="Vert" data-tab="casquette"></td>
+          <td class="cell" data-row="Manon" data-col="Blanc" data-tab="casquette"></td>
+        </tr>
+        <tr><th class="rowhead">Adam</th>
+          <td class="cell" data-row="Adam" data-col="Girafe" data-tab="animal"></td>
+          <td class="cell" data-row="Adam" data-col="Lion" data-tab="animal"></td>
+          <td class="cell" data-row="Adam" data-col="Pingouin" data-tab="animal"></td>
+          <td class="cell" data-row="Adam" data-col="Éléphant" data-tab="animal"></td>
+          <td class="cell" data-row="Adam" data-col="Singe" data-tab="animal"></td>
+          <td class="cell sep" data-row="Adam" data-col="Rouge" data-tab="casquette"></td>
+          <td class="cell" data-row="Adam" data-col="Jaune" data-tab="casquette"></td>
+          <td class="cell" data-row="Adam" data-col="Bleu" data-tab="casquette"></td>
+          <td class="cell" data-row="Adam" data-col="Vert" data-tab="casquette"></td>
+          <td class="cell" data-row="Adam" data-col="Blanc" data-tab="casquette"></td>
+        </tr>
+        <tr><th class="rowhead">Sarah</th>
+          <td class="cell" data-row="Sarah" data-col="Girafe" data-tab="animal"></td>
+          <td class="cell" data-row="Sarah" data-col="Lion" data-tab="animal"></td>
+          <td class="cell" data-row="Sarah" data-col="Pingouin" data-tab="animal"></td>
+          <td class="cell" data-row="Sarah" data-col="Éléphant" data-tab="animal"></td>
+          <td class="cell" data-row="Sarah" data-col="Singe" data-tab="animal"></td>
+          <td class="cell sep" data-row="Sarah" data-col="Rouge" data-tab="casquette"></td>
+          <td class="cell" data-row="Sarah" data-col="Jaune" data-tab="casquette"></td>
+          <td class="cell" data-row="Sarah" data-col="Bleu" data-tab="casquette"></td>
+          <td class="cell" data-row="Sarah" data-col="Vert" data-tab="casquette"></td>
+          <td class="cell" data-row="Sarah" data-col="Blanc" data-tab="casquette"></td>
+        </tr>
+        <tr><th class="rowhead">Yanis</th>
+          <td class="cell" data-row="Yanis" data-col="Girafe" data-tab="animal"></td>
+          <td class="cell" data-row="Yanis" data-col="Lion" data-tab="animal"></td>
+          <td class="cell" data-row="Yanis" data-col="Pingouin" data-tab="animal"></td>
+          <td class="cell" data-row="Yanis" data-col="Éléphant" data-tab="animal"></td>
+          <td class="cell" data-row="Yanis" data-col="Singe" data-tab="animal"></td>
+          <td class="cell sep" data-row="Yanis" data-col="Rouge" data-tab="casquette"></td>
+          <td class="cell" data-row="Yanis" data-col="Jaune" data-tab="casquette"></td>
+          <td class="cell" data-row="Yanis" data-col="Bleu" data-tab="casquette"></td>
+          <td class="cell" data-row="Yanis" data-col="Vert" data-tab="casquette"></td>
+          <td class="cell" data-row="Yanis" data-col="Blanc" data-tab="casquette"></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="legend">
+      <span><span class="box"></span> vide</span>
+      <span><span class="box yes"></span> ✅ OUI (1 clic)</span>
+      <span><span class="box no"></span> ❌ NON (2 clics)</span>
+      <span>🔸 Trait épais = séparation Animaux / Casquettes</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="actions no-print">
+      <button class="btn-check" onclick="verifier('zoo')">✅ Vérifier ma solution</button>
+      <button class="btn-solution" onclick="afficherSolution('zoo')">💡 Voir la solution</button>
+      <button class="btn-reset" onclick="reinitialiser('zoo')">🔄 Tout effacer</button>
+      <button class="btn-print" onclick="imprimerTravail()">🖨️ Imprimer mon travail</button>
+    </div>
+    <div id="message-zoo" class="message"></div>
+  </div>
+
+</div>
+
+<script>
+  // ===== SOLUTIONS UNIQUES (vérifiées logiquement) =====
+  const SOLUTIONS = {
+    kermesse: {
+      stand: {
+        "Hugo":   "Tir à l'arc",
+        "Jade":   "Pêche aux canards",
+        "Nathan": "Course en sac",
+        "Lina":   "Maquillage",
+        "Rayan":  "Chamboule-tout"
+      },
+      ballon: {
+        "Hugo":   "Violet",
+        "Jade":   "Bleu",
+        "Nathan": "Vert",
+        "Lina":   "Rose",
+        "Rayan":  "Orange"
+      }
+    },
+    bibliotheque: {
+      livre: {
+        "Emma":   "Poésie",
+        "Lucas":  "Roman d'aventure",
+        "Chloé":  "Documentaire",
+        "Tom":    "Conte",
+        "Inès":   "Bande dessinée"
+      },
+      "marque-page": {
+        "Emma":   "Noir",
+        "Lucas":  "Vert",
+        "Chloé":  "Bleu",
+        "Tom":    "Jaune",
+        "Inès":   "Rouge"
+      }
+    },
+    zoo: {
+      animal: {
+        "Léo":    "Éléphant",
+        "Manon":  "Girafe",
+        "Adam":   "Pingouin",
+        "Sarah":  "Lion",
+        "Yanis":  "Singe"
+      },
+      casquette: {
+        "Léo":    "Blanc",
+        "Manon":  "Vert",
+        "Adam":   "Bleu",
+        "Sarah":  "Jaune",
+        "Yanis":  "Rouge"
+      }
+    }
+  };
+
+  // ===== ÉTAT GLOBAL =====
+  const etats = {
+    kermesse: {},
+    bibliotheque: {},
+    zoo: {}
+  };
+
+  // ===== INITIALISATION DES CELLULES =====
+  document.querySelectorAll('.cell').forEach(cell => {
+    const grille = cell.closest('.card').querySelector('[id^="message-"]').id.replace('message-', '');
+    const key = cell.dataset.tab + '|' + cell.dataset.row + '|' + cell.dataset.col;
+    etats[grille][key] = 0;
+
+    cell.addEventListener('click', () => {
+      etats[grille][key] = (etats[grille][key] + 1) % 3;
+      majCellule(cell, etats[grille][key]);
+    });
+  });
+
+  function majCellule(cell, valeur) {
+    cell.classList.remove('yes', 'no');
+    if (valeur === 1) {
+      cell.textContent = '✅';
+      cell.classList.add('yes');
+    } else if (valeur === 2) {
+      cell.textContent = '❌';
+      cell.classList.add('no');
+    } else {
+      cell.textContent = '';
+    }
+  }
+
+  // ===== VÉRIFICATION =====
+  function verifier(grille) {
+    const solution = SOLUTIONS[grille];
+    const etat = etats[grille];
+    let erreurs = 0, casesVides = 0;
+
+    // Sélectionner uniquement les cellules de cette grille
+    const cellules = document.querySelectorAll(`.cell[data-tab]`);
+    cellules.forEach(cell => {
+      // Vérifier que la cellule appartient à la bonne grille via son message parent
+      const parentMessage = cell.closest('.card').querySelector('[id^="message-"]');
+      if (!parentMessage || parentMessage.id !== `message-${grille}`) return;
+
+      const key = cell.dataset.tab + '|' + cell.dataset.row + '|' + cell.dataset.col;
+      const val = etat[key];
+      const attendu = solution[cell.dataset.tab][cell.dataset.row] === cell.dataset.col;
+
+      if (val === 0) {
+        casesVides++;
+        return;
+      }
+      if ((val === 1 && attendu) || (val === 2 && !attendu)) {
+        // correct
+      } else {
+        erreurs++;
+        cell.style.outline = '3px solid #e53e3e';
+        setTimeout(() => cell.style.outline = '', 1800);
+      }
+    });
+
+    const msg = document.getElementById(`message-${grille}`);
+    msg.className = 'message show';
+
+    if (casesVides > 0) {
+      msg.classList.add('info');
+      msg.textContent = `⏳ Il reste ${casesVides} case(s) à remplir. Continue !`;
+      return;
+    }
+    if (erreurs === 0) {
+      msg.classList.add('success');
+      msg.textContent = '🎉 Bravo ! Toutes tes réponses sont correctes. Tu es un as de la logique !';
+    } else {
+      msg.classList.add('error');
+      msg.textContent = `❌ Il y a ${erreurs} erreur(s). Les cases en rouge clignotent… Regarde bien les indices et recommence !`;
+    }
+  }
+
+  // ===== AFFICHER SOLUTION =====
+  function afficherSolution(grille) {
+    const solution = SOLUTIONS[grille];
+    const etat = etats[grille];
+
+    const cellules = document.querySelectorAll(`.cell[data-tab]`);
+    cellules.forEach(cell => {
+      const parentMessage = cell.closest('.card').querySelector('[id^="message-"]');
+      if (!parentMessage || parentMessage.id !== `message-${grille}`) return;
+
+      const key = cell.dataset.tab + '|' + cell.dataset.row + '|' + cell.dataset.col;
+      const attendu = solution[cell.dataset.tab][cell.dataset.row] === cell.dataset.col;
+      etat[key] = attendu ? 1 : 2;
+      majCellule(cell, etat[key]);
+    });
+
+    const msg = document.getElementById(`message-${grille}`);
+    msg.className = 'message show info';
+    msg.textContent = '💡 Voici la solution complète. Essaie de refaire l\'exercice sans regarder !';
+  }
+
+  // ===== RÉINITIALISER =====
+  function reinitialiser(grille) {
+    const etat = etats[grille];
+    const cellules = document.querySelectorAll(`.cell[data-tab]`);
+    cellules.forEach(cell => {
+      const parentMessage = cell.closest('.card').querySelector('[id^="message-"]');
+      if (!parentMessage || parentMessage.id !== `message-${grille}`) return;
+
+      const key = cell.dataset.tab + '|' + cell.dataset.row + '|' + cell.dataset.col;
+      etat[key] = 0;
+      majCellule(cell, 0);
+    });
+
+    const msg = document.getElementById(`message-${grille}`);
+    msg.className = 'message';
+    msg.textContent = '';
+  }
+
+  // ===== IMPRESSION =====
+  function imprimerTravail() {
+    document.querySelector('.eleve-info').style.display = 'block';
+    window.print();
+  }
+</script>
+
+</body>
+</html>

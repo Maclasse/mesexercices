@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ma classe de CM2</title>
+  <style>
+    :root {
+      --bleu: #2b6cb0;
+      --bleu-clair: #ebf4ff;
+      --vert: #2f855a;
+      --rouge: #c53030;
+      --gris: #4a5568;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #f0f7ff 0%, #e6fffa 100%);
+      color: #2d3748;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+    }
+
+    /* En-tête : grand titre sur fond blanc */
+    header {
+      width: 100%;
+      max-width: 820px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(43,108,176,.12);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    h1 {
+      font-size: 3.2rem;
+      color: var(--bleu);
+      margin: 0 0 .4rem;
+      font-weight: 800;
+    }
+    .sous-titre { color: var(--gris); font-size: 1.15rem; margin: 0; }
+
+    .conteneur {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(43,108,176,.12);
+      padding: 2rem;
+      width: 100%;
+      max-width: 820px;
+    }
+    .barre-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+    button {
+      font-family: inherit;
+      font-size: 1rem;
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: .8rem 1.4rem;
+      transition: transform .1s, background .2s;
+    }
+    button:active { transform: scale(.97); }
+    .btn-principal { background: var(--bleu); color: #fff; }
+    .btn-principal:hover { background: #2c5282; }
+    .btn-secondaire { background: var(--bleu-clair); color: var(--bleu); }
+    .btn-secondaire:hover { background: #d6e9ff; }
+    .btn-danger {
+      background: #fff5f5; color: var(--rouge);
+      padding: .5rem .9rem; font-size: .85rem;
+    }
+    .btn-danger:hover { background: #fed7d7; }
+    .btn-danger-plein { background: var(--rouge); color: #fff; }
+    .btn-danger-plein:hover { background: #9b2c2c; }
+
+    #sectionEnseignant {
+      background: #fafcff;
+      border: 2px dashed #a0aec0;
+      border-radius: 12px;
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    #sectionEnseignant h3 {
+      margin: 0 0 .8rem;
+      font-size: 1.05rem;
+      color: var(--bleu);
+    }
+    .form-ligne {
+      display: flex; flex-wrap: wrap; gap: .6rem;
+      align-items: center; margin-bottom: .7rem;
+    }
+    .form-ligne label {
+      font-size: .9rem; color: var(--gris); min-width: 110px;
+    }
+    .form-ligne select,
+    .form-ligne input[type="text"] {
+      flex: 1; min-width: 200px;
+      padding: .55rem .7rem;
+      border: 2px solid #cbd5e0;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: .95rem;
+      background: #fff;
+    }
+    .form-ligne select:focus,
+    .form-ligne input[type="text"]:focus {
+      outline: none; border-color: var(--bleu);
+    }
+    .petit { font-size: .8rem; color: #718096; margin: .3rem 0 0; }
+    .info-liste {
+      font-size: .85rem; color: var(--gris);
+      background: #f0f7ff; border-radius: 8px;
+      padding: .5rem .8rem; margin-bottom: .8rem;
+    }
+    .info-liste.erreur { background: #fff5f5; color: var(--rouge); }
+
+    .entete-liste {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: .6rem;
+      margin: 1.5rem 0 .8rem;
+      border-bottom: 2px solid var(--bleu-clair);
+      padding-bottom: .4rem;
+    }
+    .entete-liste h2 { font-size: 1.2rem; color: var(--gris); margin: 0; }
+    .actions-groupees { display: flex; gap: .5rem; }
+    .actions-groupees .btn-danger { font-size: .8rem; padding: .45rem .8rem; }
+    .actions-groupees button:disabled { opacity: .4; cursor: not-allowed; }
+
+    #listeExercices {
+      list-style: none; padding: 0; margin: 0;
+      display: grid; gap: .7rem;
+    }
+    .exercice {
+      display: flex; align-items: center; gap: .8rem;
+      background: #f7fbff; border-left: 4px solid var(--bleu);
+      border-radius: 8px; padding: .8rem 1rem;
+    }
+    .exercice .case {
+      width: 1.1rem; height: 1.1rem;
+      cursor: pointer; accent-color: var(--rouge);
+    }
+    .exercice .infos { flex: 1; min-width: 0; }
+    .exercice .nom { font-weight: 600; word-break: break-word; }
+    .exercice .meta { font-size: .75rem; color: #718096; }
+    .exercice .actions { display: flex; gap: .5rem; flex-shrink: 0; }
+    .exercice .btn-ouvrir {
+      background: var(--vert); color: #fff;
+      padding: .5rem .9rem; font-size: .85rem;
+      text-decoration: none; border-radius: 10px;
+      display: inline-block;
+    }
+    .exercice .btn-ouvrir:hover { background: #276749; }
+    .vide {
+      text-align: center; color: #a0aec0;
+      font-style: italic; padding: 1rem;
+    }
+
+    .overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,.45);
+      display: none; align-items: center; justify-content: center;
+      z-index: 100; padding: 1rem;
+    }
+    .overlay.actif { display: flex; }
+    .modale {
+      background: #fff; border-radius: 16px; padding: 1.8rem;
+      width: 100%; max-width: 400px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.3);
+      text-align: center;
+    }
+    .modale h3 { margin-top: 0; color: var(--bleu); }
+    .modale input {
+      width: 100%; font-size: 1.1rem; padding: .7rem;
+      border: 2px solid #cbd5e0; border-radius: 8px;
+      margin: .8rem 0; text-align: center; letter-spacing: 2px;
+    }
+    .modale input:focus { outline: none; border-color: var(--bleu); }
+    .modale .erreur {
+      color: var(--rouge); font-size: .85rem;
+      min-height: 1.2rem; margin: .2rem 0 .6rem;
+    }
+    .modale .boutons { display: flex; gap: .6rem; justify-content: center; }
+    .modale .btn-annuler { background: #edf2f7; color: var(--gris); }
+    .cache { display: none; }
+    footer {
+      margin-top: 2rem; font-size: .8rem;
+      color: #a0aec0; text-align: center;
+    }
+    @media (max-width: 600px) {
+      h1 { font-size: 2.2rem; }
+      header { padding: 1.8rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Ma classe de CM2</h1>
+    <p class="sous-titre">Espace de partage des exercices</p>
+  </header>
+
+  <main class="conteneur">
+    <div class="barre-actions">
+      <button class="btn-principal" id="btnEnseignant">🔒 Espace enseignant</button>
+    </div>
+
+    <div id="sectionEnseignant" class="cache">
+      <h3>➕ Ajouter un exercice</h3>
+
+      <div id="infoListe" class="info-liste">Chargement de liste.json…</div>
+
+      <div class="form-ligne">
+        <label for="selectFichier">Fichier</label>
+        <select id="selectFichier" disabled>
+          <option value="">— Choisir un fichier —</option>
+        </select>
+        <button class="btn-secondaire" id="btnRafraichir" title="Recharger">🔄</button>
+      </div>
+
+      <div class="form-ligne">
+        <label for="titreExercice">Titre affiché</label>
+        <input type="text" id="titreExercice" placeholder="ex : Exercice sur les fractions">
+      </div>
+
+      <div class="form-ligne">
+        <button class="btn-secondaire" id="btnAjouterLien">➕ Ajouter à la liste</button>
+      </div>
+
+      <p class="petit">
+        Le menu est alimenté par <code>liste.json</code>, placé à la racine avec
+        les fichiers d'exercices <code>.html</code>. Tous les fichiers sont au même niveau.
+      </p>
+    </div>
+
+    <div class="entete-liste">
+      <h2>📚 Exercices disponibles</h2>
+      <div class="actions-groupees cache" id="actionsGroupees">
+        <button class="btn-danger" id="btnSupprSelection" disabled>🗑 Supprimer la sélection</button>
+        <button class="btn-danger-plein" id="btnToutSuppr">🗑 Tout supprimer</button>
+      </div>
+    </div>
+    <ul id="listeExercices"></ul>
+  </main>
+
+  <footer>Ma classe de CM2 — Site d'une page</footer>
+
+  <div class="overlay" id="overlayCode">
+    <div class="modale">
+      <h3>🔐 Espace enseignant</h3>
+      <p>Entrez le code d'accès pour gérer les exercices.</p>
+      <input type="password" id="champCode" placeholder="Code" autocomplete="off" inputmode="numeric">
+      <div class="erreur" id="erreurCode"></div>
+      <div class="boutons">
+        <button class="btn-annuler" id="btnAnnuler">Annuler</button>
+        <button class="btn-principal" id="btnValider">Valider</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CODE_ENSEIGNANT = "1023";
+    const FICHIER_LISTE   = "liste.json";   // à la racine, avec index.html et les exercices
+    const CLE_STOCKAGE    = "exercices_cm2";
+
+    const btnEnseignant     = document.getElementById("btnEnseignant");
+    const sectionEnseignant = document.getElementById("sectionEnseignant");
+    const actionsGroupees   = document.getElementById("actionsGroupees");
+    const btnSupprSelection = document.getElementById("btnSupprSelection");
+    const btnToutSuppr      = document.getElementById("btnToutSuppr");
+    const selectFichier     = document.getElementById("selectFichier");
+    const btnRafraichir     = document.getElementById("btnRafraichir");
+    const titreExercice     = document.getElementById("titreExercice");
+    const btnAjouterLien    = document.getElementById("btnAjouterLien");
+    const infoListe         = document.getElementById("infoListe");
+    const listeExercices    = document.getElementById("listeExercices");
+    const overlayCode       = document.getElementById("overlayCode");
+    const champCode         = document.getElementById("champCode");
+    const erreurCode        = document.getElementById("erreurCode");
+    const btnAnnuler        = document.getElementById("btnAnnuler");
+    const btnValider        = document.getElementById("btnValider");
+
+    let enseignantConnecte = false;
+    let fichiersDisponibles = [];
+
+    /* ---- Code d'accès ---- */
+    btnEnseignant.addEventListener("click", () => {
+      if (enseignantConnecte) {
+        enseignantConnecte = false;
+        sectionEnseignant.classList.add("cache");
+        actionsGroupees.classList.add("cache");
+        btnEnseignant.textContent = "🔒 Espace enseignant";
+        afficherExercices();
+        return;
+      }
+      overlayCode.classList.add("actif");
+      champCode.value = "";
+      erreurCode.textContent = "";
+      champCode.focus();
+    });
+    btnAnnuler.addEventListener("click", () => overlayCode.classList.remove("actif"));
+    btnValider.addEventListener("click", validerCode);
+    champCode.addEventListener("keydown", e => { if (e.key === "Enter") validerCode(); });
+
+    function validerCode() {
+      if (champCode.value.trim() === CODE_ENSEIGNANT) {
+        enseignantConnecte = true;
+        overlayCode.classList.remove("actif");
+        sectionEnseignant.classList.remove("cache");
+        actionsGroupees.classList.remove("cache");
+        btnEnseignant.textContent = "🔓 Masquer l'espace enseignant";
+        chargerListeFichiers();
+        afficherExercices();
+      } else {
+        erreurCode.textContent = "Code incorrect. Réessayez.";
+        champCode.select();
+      }
+    }
+
+    /* ---- Chargement de liste.json (à la racine) ---- */
+    function chargerListeFichiers() {
+      infoListe.className = "info-liste";
+      infoListe.textContent = "Chargement de " + FICHIER_LISTE + "…";
+      selectFichier.disabled = true;
+
+      fetch(FICHIER_LISTE, { cache: "no-store" })
+        .then(r => {
+          if (!r.ok) throw new Error("HTTP " + r.status + " sur " + FICHIER_LISTE);
+          return r.json();
+        })
+        .then(donnees => {
+          let noms = [];
+          if (Array.isArray(donnees)) {
+            noms = donnees
+              .map(item => typeof item === "string" ? item : (item && item.fichier))
+              .filter(Boolean);
+          }
+          fichiersDisponibles = noms.filter(n => /\.(html?|htm)$/i.test(n));
+          remplirSelect();
+        })
+        .catch(err => {
+          fichiersDisponibles = [];
+          remplirSelect();
+          infoListe.className = "info-liste erreur";
+          infoListe.innerHTML =
+            "❌ Impossible de lire <code>" + FICHIER_LISTE + "</code> (" + err.message + ").<br>" +
+            "Vérifiez que <code>liste.json</code> est bien à la racine, au même niveau que <code>index.html</code>.";
+        });
+    }
+
+    function remplirSelect() {
+      selectFichier.innerHTML = '<option value="">— Choisir un fichier —</option>';
+      if (fichiersDisponibles.length === 0) {
+        selectFichier.disabled = true;
+        if (!infoListe.classList.contains("erreur")) {
+          infoListe.textContent = "Aucun fichier .html trouvé dans liste.json.";
+        }
+        return;
+      }
+      fichiersDisponibles.forEach(nom => {
+        const opt = document.createElement("option");
+        opt.value = nom;
+        opt.textContent = nom;
+        selectFichier.appendChild(opt);
+      });
+      selectFichier.disabled = false;
+      infoListe.className = "info-liste";
+      infoListe.textContent = fichiersDisponibles.length + " fichier(s) disponible(s).";
+    }
+
+    btnRafraichir.addEventListener("click", chargerListeFichiers);
+
+    /* ---- Ajout à la liste ---- */
+    btnAjouterLien.addEventListener("click", () => {
+      const fichier = selectFichier.value;
+      const titre = titreExercice.value.trim();
+      if (!fichier) {
+        alert("Choisissez un fichier dans le menu déroulant.");
+        return;
+      }
+      const liste = lireExercices();
+      const idx = liste.findIndex(ex => ex.fichier.toLowerCase() === fichier.toLowerCase());
+      if (idx >= 0) {
+        if (!confirm("Un exercice avec ce nom existe déjà. Remplacer ?")) return;
+        liste[idx].titre = titre || fichier;
+      } else {
+        liste.push({
+          id: Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+          fichier,
+          titre: titre || fichier,
+          date: new Date().toISOString()
+        });
+      }
+      sauvegarderExercices(liste);
+      titreExercice.value = "";
+      selectFichier.value = "";
+      afficherExercices();
+    });
+
+    /* ---- Stockage ---- */
+    function lireExercices() {
+      try { return JSON.parse(localStorage.getItem(CLE_STOCKAGE)) || []; }
+      catch { return []; }
+    }
+    function sauvegarderExercices(liste) {
+      localStorage.setItem(CLE_STOCKAGE, JSON.stringify(liste));
+    }
+
+    /* ---- Suppression ---- */
+    function supprimerExercice(id) {
+      if (!confirm("Retirer cet exercice de la liste ?")) return;
+      sauvegarderExercices(lireExercices().filter(ex => ex.id !== id));
+      afficherExercices();
+    }
+    btnSupprSelection.addEventListener("click", () => {
+      const ids = Array.from(document.querySelectorAll("#listeExercices input.case:checked"))
+        .map(c => c.dataset.id);
+      if (!ids.length) return;
+      if (!confirm(`Retirer ${ids.length} exercice(s) de la liste ?`)) return;
+      sauvegarderExercices(lireExercices().filter(ex => !ids.includes(ex.id)));
+      afficherExercices();
+    });
+    btnToutSuppr.addEventListener("click", () => {
+      if (!lireExercices().length) return;
+      if (!confirm("Retirer TOUS les exercices de la liste ?")) return;
+      sauvegarderExercices([]);
+      afficherExercices();
+    });
+
+    /* ---- Affichage ---- */
+    function afficherExercices() {
+      const liste = lireExercices();
+      listeExercices.innerHTML = "";
+      actionsGroupees.classList.toggle("cache", !enseignantConnecte);
+      majBoutonSelection();
+
+      if (!liste.length) {
+        const li = document.createElement("li");
+        li.className = "vide";
+        li.textContent = "Aucun exercice pour le moment.";
+        listeExercices.appendChild(li);
+        return;
+      }
+      liste.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+      liste.forEach(ex => {
+        const li = document.createElement("li");
+        li.className = "exercice";
+
+        if (enseignantConnecte) {
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.className = "case";
+          cb.dataset.id = ex.id;
+          cb.addEventListener("change", majBoutonSelection);
+          li.appendChild(cb);
+        }
+
+        const infos = document.createElement("div");
+        infos.className = "infos";
+        const nom = document.createElement("div");
+        nom.className = "nom";
+        nom.textContent = "📄 " + ex.titre;
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        meta.textContent = ex.fichier + " — ajouté le " +
+          new Date(ex.date).toLocaleDateString("fr-FR");
+        infos.appendChild(nom);
+        infos.appendChild(meta);
+
+        const actions = document.createElement("div");
+        actions.className = "actions";
+
+        /* Lien direct : le fichier est à la racine, au même niveau que index.html */
+        const lien = document.createElement("a");
+        lien.className = "btn-ouvrir";
+        lien.href = encodeURIComponent(ex.fichier);
+        lien.target = "_blank";
+        lien.rel = "noopener";
+        lien.textContent = "Ouvrir";
+        actions.appendChild(lien);
+
+        if (enseignantConnecte) {
+          const btnSuppr = document.createElement("button");
+          btnSuppr.className = "btn-danger";
+          btnSuppr.textContent = "🗑";
+          btnSuppr.title = "Retirer de la liste";
+          btnSuppr.addEventListener("click", () => supprimerExercice(ex.id));
+          actions.appendChild(btnSuppr);
+        }
+
+        li.appendChild(infos);
+        li.appendChild(actions);
+        listeExercices.appendChild(li);
+      });
+    }
+
+    function majBoutonSelection() {
+      const nb = document.querySelectorAll("#listeExercices input.case:checked").length;
+      btnSupprSelection.disabled = (nb === 0);
+      btnSupprSelection.textContent = nb > 0
+        ? `🗑 Supprimer la sélection (${nb})`
+        : "🗑 Supprimer la sélection";
+    }
+
+    afficherExercices();
+  </script>
+</body>
+</html>
